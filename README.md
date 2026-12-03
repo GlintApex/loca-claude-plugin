@@ -73,7 +73,7 @@ See the [`@glintapex/loca-mcp` package](https://www.npmjs.com/package/@glintapex
 
 ```bash
 scripts/plugin-smoke.sh                       # install into a throwaway Claude Code config: 7 skills, 1 MCP server
-LOCAGLINT_TOKEN=... node scripts/mcp-smoke.mjs  # start the pinned MCP server: 16 tools, then list your projects
+LOCAGLINT_TOKEN=... node scripts/mcp-smoke.mjs  # start the pinned MCP server: 17 tools, then list your projects
 ```
 
 ## Versioning

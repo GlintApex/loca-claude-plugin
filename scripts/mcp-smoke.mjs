@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Talks to the plugin's MCP server over stdio exactly as Claude Code would (no LLM, no dependencies):
-// initialize → tools/list (expects 16 loca_* tools) → optionally loca_list_projects when LOCAGLINT_TOKEN is set.
+// initialize → tools/list (expects 17 loca_* tools) → optionally loca_list_projects when LOCAGLINT_TOKEN is set.
 //
 // usage: node scripts/mcp-smoke.mjs [package-spec]
 //   package-spec defaults to the version pinned in plugins/loca/.mcp.json; pass a local .tgz to test before release.
@@ -42,7 +42,7 @@ try {
   child.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n');
   const list = await call('tools/list', {});
   const names = list.result.tools.map((t) => t.name);
-  if (names.length !== 16 || !names.every((n) => n.startsWith('loca_'))) fail(`unexpected tools: ${names.join(', ')}`);
+  if (names.length !== 17 || !names.every((n) => n.startsWith('loca_'))) fail(`unexpected tools: ${names.join(', ')}`);
   console.log(`✓ ${spec}: ${names.length} tools`);
   if (process.env.LOCAGLINT_TOKEN) {
     const r = await call('tools/call', { name: 'loca_list_projects', arguments: {} });

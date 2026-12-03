@@ -41,7 +41,7 @@ localization, l10n, i18n, game development, unity, godot, translation, mcp, clau
 - Any MCP client (stdio): `npx -y -p @glintapex/loca-mcp locaglint-mcp`
 - Environment: `LOCAGLINT_TOKEN` (required, secret), `LOCAGLINT_API_BASE` (default `https://loca.glintapex.com`), `LOCAGLINT_PROJECT_ID` (optional)
 
-## Tools (16)
+## Tools (17)
 | Tool | Purpose |
 |---|---|
 | loca_whoami | Current user, project and permissions |
@@ -49,6 +49,7 @@ localization, l10n, i18n, game development, unity, godot, translation, mcp, clau
 | loca_list_strings | List strings with filters (language, status, key prefix) |
 | loca_get_string | One string by key |
 | loca_get_languages | Project languages and approval state |
+| loca_get_progress | Per-language progress: translated / missing counts and approval state |
 | loca_get_glossary | Glossary, optionally by language |
 | loca_upsert_glossary | Create/update glossary terms (do-not-translate is enforced) |
 | loca_upsert_keys | Create/update string keys in bulk |
