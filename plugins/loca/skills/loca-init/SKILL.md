@@ -19,7 +19,7 @@ the API through the CLI — format conversion and data writes stay separate.
    Claude Code plugin, which already provides the skills and MCP config), scaffold only the
    project config:
    ```
-   npx -y -p @glintapex/loca-mcp@0.0.0 locaglint-mcp init --no-skills --no-mcp
+   npx -y -p @glintapex/loca-mcp@1.20.4 locaglint-mcp init --no-skills --no-mcp
    ```
    Without the plugin, drop both flags to also write `.mcp.json` and copy the skills.
 1. Confirm context with `loca_whoami` (project + write permission). It also returns
@@ -27,7 +27,7 @@ the API through the CLI — format conversion and data writes stay separate.
    to know the review path later skills will follow.
 2. Shell out to convert the source file into key rows:
    ```
-   npx -y -p @glintapex/loca-mcp@0.0.0 locaglint-profile parse-for-init <sourceFile>
+   npx -y -p @glintapex/loca-mcp@1.20.4 locaglint-profile parse-for-init <sourceFile>
    ```
    This prints `{ "entries": [ { "key", "source", "namespace": "label" }, ... ] }`.
    The CLI does format conversion only — no network, no database. Which local file

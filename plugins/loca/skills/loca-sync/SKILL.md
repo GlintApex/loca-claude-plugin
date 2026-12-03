@@ -45,7 +45,7 @@ the items to write BEFORE calling the tool.
 
 1. For each language file, convert it to platform-shaped rows:
    ```
-   npx -y -p @glintapex/loca-mcp@0.0.0 locaglint-profile parse-for-sync <file>
+   npx -y -p @glintapex/loca-mcp@1.20.4 locaglint-profile parse-for-sync <file>
    ```
    This prints:
    ```json
@@ -95,7 +95,7 @@ the items to write BEFORE calling the tool.
 
 When syncing a whole batch of already-translated files back to the platform, **do NOT have the AI generate the payload row by row** — routing MB-scale data through the LLM token stream truncates/corrupts it. Use instead:
 
-    npx -y -p @glintapex/loca-mcp@0.0.0 locaglint-mcp sync --dir <dir of per-language translation files> [--lang ja,fr] [--overwrite] [--concurrency N] [--dry-run] [--report out.json]
+    npx -y -p @glintapex/loca-mcp@1.20.4 locaglint-mcp sync --dir <dir of per-language translation files> [--lang ja,fr] [--overwrite] [--concurrency N] [--dry-run] [--report out.json]
 
 - Data flows entirely in-process, byte-exact; by default only fills slots the platform still has empty (`--overwrite` replaces all).
 - Auto-batches at ~800KB (server single-request limit is 10MB) with per-language bounded concurrency; validation-rejected rows are isolated by binary search, good rows are still written, and violations go to `--report`.

@@ -1,9 +1,5 @@
 # LocaGlint plugin for Claude Code
 
-> **Pre-release.** The plugin pins `@glintapex/loca-mcp@0.0.0`, a placeholder: it cannot be
-> installed until the first public `@glintapex/loca-mcp` release, at which point this repository
-> is re-synced to that version.
-
 [LocaGlint](https://docs.glintapex.com/loca) is a game localization platform built for AI coding
 agents. This plugin gives Claude Code the LocaGlint MCP server and seven `loca-*` skills:
 

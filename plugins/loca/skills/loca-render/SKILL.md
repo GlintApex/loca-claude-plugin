@@ -20,7 +20,7 @@ and is NOT part of this workflow.
 ## Preferred: one command
 
 ```
-npx -y -p @glintapex/loca-mcp@0.0.0 locaglint-mcp render [--lang all|<code,code>] [--snapshot <id>]
+npx -y -p @glintapex/loca-mcp@1.20.4 locaglint-mcp render [--lang all|<code,code>] [--snapshot <id>]
 ```
 
 That's it. This single command does the whole pipeline in-process and writes the
@@ -72,7 +72,7 @@ unavailable, fall back to the two-step path:
 1. `loca_get_review_status({ lang? })` — inspect per-language approval.
 2. `loca_export_approved({ lang: <code>|"all", snapshot? })` — returns a **bare
    `StringEntry[]`** (no language table). Save it to e.g. `approved.json`.
-3. `npx -y -p @glintapex/loca-mcp@0.0.0 locaglint-profile render --approved <file> --dir <existingFilesDir> --out <dir>
+3. `npx -y -p @glintapex/loca-mcp@1.20.4 locaglint-profile render --approved <file> --dir <existingFilesDir> --out <dir>
    --languages <codes|all> [--source-lang <code>]`. **`--dir` is required for profiles
    that derive the language table from existing files** — the bare array has no
    font/displayName metadata. Pass `--source-lang` explicitly when the
