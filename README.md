@@ -1,6 +1,6 @@
 # LocaGlint plugin for Claude Code
 
-[LocaGlint](https://docs.glintapex.com/loca) is a game localization platform built for AI coding
+[LocaGlint](https://glintapex.com/loca) is a game localization platform built for AI coding
 agents. This plugin gives Claude Code the LocaGlint MCP server and seven `loca-*` skills:
 
 | Skill | What it does |
