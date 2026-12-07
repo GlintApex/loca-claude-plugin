@@ -33,7 +33,7 @@ the items to write BEFORE calling the tool.
   before the per-language sync steps below. `DevelopingKeys.txt` has no fixed line
   format — it is whatever the dev team has agreed on; this skill just parses out
   key + source-language text (YAGNI: no draft state in this milestone).
-- One or more existing per-language translation files (in the project's file format, see the project's profile).
+- One or more existing per-language translation files, in the project's file format (`profileModule` in `.locaglint.json`, set up by `loca-init`).
 
 ## Steps
 
@@ -45,7 +45,7 @@ the items to write BEFORE calling the tool.
 
 1. For each language file, convert it to platform-shaped rows:
    ```
-   npx -y -p @glintapex/loca-mcp@1.20.4 locaglint-profile parse-for-sync <file>
+   npx -y -p @glintapex/loca-mcp@1.22.0 locaglint-profile parse-for-sync <file>
    ```
    This prints:
    ```json
@@ -95,10 +95,11 @@ the items to write BEFORE calling the tool.
 
 When syncing a whole batch of already-translated files back to the platform, **do NOT have the AI generate the payload row by row** — routing MB-scale data through the LLM token stream truncates/corrupts it. Use instead:
 
-    npx -y -p @glintapex/loca-mcp@1.20.4 locaglint-mcp sync --dir <dir of per-language translation files> [--lang ja,fr] [--overwrite] [--concurrency N] [--dry-run] [--report out.json]
+    npx -y -p @glintapex/loca-mcp@1.22.0 locaglint-mcp sync --dir <dir of per-language translation files> [--lang ja,fr] [--overwrite] [--concurrency N] [--batch-kb KB] [--retries N] [--atomic] [--dry-run] [--report out.json]
 
 - Data flows entirely in-process, byte-exact; by default only fills slots the platform still has empty (`--overwrite` replaces all).
-- Auto-batches at ~800KB (server single-request limit is 10MB) with per-language bounded concurrency; validation-rejected rows are isolated by binary search, good rows are still written, and violations go to `--report`.
+- Auto-batches at ~256KB (`--batch-kb`; server single-request limit is 10MB), 2 requests at a time by default (`--concurrency`). Rate limits (429), server errors (5xx) and network errors are retried with exponential backoff and jitter (`--retries`, default 5); after a gateway timeout the tool first checks the platform and does not resend rows that were already saved. By default invalid rows are **skipped**: the server writes the valid rows and returns a per-row result, the rejected rows (with their error) go to `--report`, and only those rows would need to be fixed and sent again. A batch that is still too large (HTTP 413) is split in half and retried.
+- `--atomic` keeps the old all-or-nothing behaviour per batch: if any row in a batch fails validation, nothing in that batch is written and the whole batch is reported as rejected.
 
 > **On "writes must go through MCP"**: the real rule is (1) don't bypass server-side validation, (2) don't route bulk data through the LLM. `locaglint-mcp sync` and `loca_write_translations` hit the **same** `/translations` endpoint with the **same** validation and the **same** ApiKey — so it complies. Small interactive writes can still use the `loca_write_translations` tool.
 

@@ -7,8 +7,8 @@ description: Use to translate missing strings for one or more target languages f
 
 Translate the platform's missing strings for the requested target language(s). YOU,
 the **translator's** Claude Code AI, do the translating. "Translator" is whoever
-holds the MCP token for this session — often a dev, but it may equally be a PM or
-anyone else with write access; this skill does not assume a fixed role. There is no
+holds the MCP token for this session — often a `contributor` (the developer), but it may
+equally be a `reviewer`, an `admin` or anyone else with write access; this skill does not assume a fixed role. There is no
 embedded AI provider on the platform (BYO-AI: the platform never calls an AI;
 translation happens here in your Claude Code session). Whether the written
 translation needs review before it can be exported depends on the project's
@@ -40,6 +40,15 @@ translation needs review before it can be exported depends on the project's
    - **Preserve every placeholder verbatim**, including bare `{0}`, `{1}`, … and
      reference-style `{0:>Item_Name}` tokens. Dropping or reformatting
      a placeholder index causes a hard-reject on write.
+   - **Named placeholders** such as `{name}` or `{user.first_name}` are checked too (project setting
+     `placeholderStyle: auto`, the default): keep exactly the same set as the source — a missing one is
+     rejected with `placeholder_missing`, an invented one with `placeholder_extra`. Braces with spaces or
+     quotes (JSON like `{ "a": 1 }`) are not placeholders, and ICU-quoted `'{name}'` is literal text.
+   - **ICU MessageFormat** (`{count, plural, one {# item} other {# items}}`, `select`,
+     `selectordinal`): keep every argument name (`{count}`) and the `#`, always keep an
+     `other` branch, use the **target language's** plural keywords (ja/zh/ko: only `other`;
+     ru/uk/pl: `one`/`few`/`many`/`other`; `=0`-style exact matches are always allowed), and keep
+     `select` keys unchanged. Violations are rejected with `icu_invalid` / `icu_argument_missing`.
    - **Inject consistent proper-noun translations** from the glossary (step 2) —
      do not invent ad-hoc renderings for known terms.
    - **Keep reserved / do-not-translate words verbatim and untranslated** — copy
@@ -59,6 +68,19 @@ translation needs review before it can be exported depends on the project's
    words appear verbatim — then retry `loca_write_translations` with the corrected
    items.
 
+   **Reading a rejection.** The error body is structured — branch on `code`, not on the
+   English `message` (which is only a default for humans):
+   ```
+   { "error": "validation failed", "code": "validation_failed",
+     "failures": [ { "key": "shop.buy", "lang": "fr",
+       "issues": [ { "code": "placeholder_missing", "placeholder": "{0}", "message": "Missing placeholder {0}" } ] } ] }
+   ```
+   Fix by code: `placeholder_missing` / `placeholder_extra` (`placeholder`) — restore or remove that
+   token; `reserved_term_missing` (`term`) — copy the term verbatim; `too_long` (`length`, `max`) —
+   shorten; `icu_invalid` / `icu_argument_missing` — repair the ICU message; `source_language_write` —
+   do not write the source language; `invalid_language_code` — use a canonical BCP 47 code such as
+   `pt-BR`. The whole batch is rejected when any item fails, so retry the full corrected batch.
+
 5. **Submit for review, if the project requires it.** Whether review is needed
    depends on the project's `requireApproval` setting (from `loca_whoami`):
    - **`requireApproval: false` (default):** the write in step 4 is already
@@ -71,7 +93,7 @@ translation needs review before it can be exported depends on the project's
      ```
      to mark the language pending review. If your current role has no approve
      capability (RBAC), requesting review is all you can do here — someone with
-     approve permission (e.g. a PM) must approve in the Web UI before
+     approve permission (a `reviewer` or `admin`) must approve in the Web UI before
      `loca-render` will export it.
 
 ## Output
